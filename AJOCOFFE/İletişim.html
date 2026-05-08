@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim · AjoCoffee</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    form label {
+      font-size: 0.9rem;
+      color: #b5a89a;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      background: #2a1f1a;
+      border: 1px solid #5c4a3d;
+      border-radius: 3px;
+      color: #e8ddd4;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: #9a8070;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    form button {
+      align-self: flex-start;
+      background: #5c4a3d;
+      border: none;
+      border-radius: 3px;
+      color: #e8ddd4;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      padding: 0.6rem 1.6rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    form button:hover { background: #7a6054; }
+
+    .success {
+      display: none;
+      margin-top: 1rem;
+      color: #b5a89a;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="AnaSayfa.html">AjoCoffee</a>
+    <nav>
+      <a href="index.html">AnaSayfa</a>
+      <a href="Kahveler.html">Kahveler</a>
+      <a href="Tatlılar.html">Tatlılar</a>
+      <a href="Mekan.html">Mekan</a>
+      <a href="İletişim.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>İletişim</h1>
+
+    <form id="form">
+      <div>
+        <label for="ad">Adınız</label>
+        <input type="text" id="ad" placeholder="Adınız Soyadınız" required>
+      </div>
+      <div>
+        <label for="email">E-posta</label>
+        <input type="email" id="email" placeholder="ornek@mail.com" required>
+      </div>
+      <div>
+        <label for="mesaj">Mesajınız</label>
+        <textarea id="mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
+      </div>
+      <button type="submit">Gönder</button>
+    </form>
+
+    <p class="success" id="success">Mesajınız alındı, teşekkür ederiz!</p>
+  </main>
+
+  <footer>AjoCoffee</footer>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
